@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CORTEX Signal — Toncoin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#050d1f;
+      --bg2:#0a1128;
+      --card:#0f1b33;
+      --accent1:#7c5cff;
+      --accent2:#00d4ff;
+      --accent3:#ff4ec4;
+      --muted:rgba(255,255,255,0.6);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;font-family:'Vazirmatn',sans-serif;background:radial-gradient(circle at top,#0d1b42,#050d1f 70%);color:#f0f4ff;overflow-x:hidden
+    }
+    .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px;position:relative}
+
+    /* Background effects */
+    .glow1,.glow2,.glow3{
+      position:absolute;border-radius:50%;filter:blur(120px);opacity:.35;z-index:0;
+    }
+    .glow1{width:400px;height:400px;background:var(--accent1);top:-80px;right:-120px;animation:float 8s ease-in-out infinite}
+    .glow2{width:320px;height:320px;background:var(--accent2);bottom:-60px;left:-100px;animation:float 10s ease-in-out infinite reverse}
+    .glow3{width:280px;height:280px;background:var(--accent3);top:50%;left:50%;transform:translate(-50%,-50%);animation:pulse 6s ease-in-out infinite}
+
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-30px)}}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+
+    .card{
+      position:relative;z-index:1;
+      width:100%;max-width:1100px;
+      background:linear-gradient(145deg,rgba(255,255,255,0.05),rgba(255,255,255,0.02));
+      border-radius:24px;padding:36px;
+      box-shadow:0 20px 60px rgba(0,0,0,0.6), inset 0 1px 1px rgba(255,255,255,0.1);
+      backdrop-filter:blur(12px);
+      display:grid;grid-template-columns:1fr 440px;gap:28px;align-items:center
+    }
+    @media(max-width:900px){.card{grid-template-columns:1fr;padding:24px}}
+
+    .left h1{font-size:30px;font-weight:900;background:linear-gradient(90deg,var(--accent1),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:0 0 16px}
+    .subtitle{font-size:16px;color:var(--muted);margin-bottom:20px;line-height:1.8}
+
+    .price-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+    .price-badge{background:linear-gradient(90deg,var(--accent1),var(--accent2));padding:12px 18px;border-radius:14px;font-weight:800;color:#050d1f}
+    .tag{background:rgba(255,255,255,0.05);padding:10px 14px;border-radius:12px;font-weight:700;color:#fff}
+
+    .contract-box{margin:14px 0;background:rgba(255,255,255,0.05);padding:14px;border-radius:12px;font-size:13px;word-break:break-all;border:1px solid rgba(255,255,255,0.08)}
+
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+    .btn{cursor:pointer;padding:14px 20px;border-radius:14px;font-weight:800;font-size:14px;letter-spacing:.5px;transition:transform .2s}
+    .btn-primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#050d1f;border:0}
+    .btn-outline{background:transparent;border:1px solid rgba(255,255,255,0.2);color:#fff}
+    .btn:hover{transform:translateY(-4px)}
+
+    .note{background:linear-gradient(90deg,rgba(124,92,255,0.1),rgba(0,212,255,0.08));padding:14px;border-radius:14px;font-size:14px;color:#d1d7f0;margin-bottom:20px}
+
+    .list{display:flex;flex-direction:column;gap:12px}
+    .list-item{display:flex;gap:10px;align-items:flex-start;color:#f0f0ff}
+    .bullet{width:10px;height:10px;border-radius:50%;background:var(--accent2);margin-top:6px;box-shadow:0 0 8px var(--accent2)}
+
+    footer{margin-top:20px;color:rgba(255,255,255,0.5);font-size:12px}
+
+    .right .img-wrap{max-width:400px;margin:auto;animation:float 6s ease-in-out infinite}
+    .center-image{width:100%;border-radius:20px;object-fit:cover;box-shadow:0 10px 40px rgba(0,0,0,0.7),0 0 20px rgba(124,92,255,0.4)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="glow1"></div><div class="glow2"></div><div class="glow3"></div>
+    <div class="card">
+      <div class="left">
+        <h1>⭕️ CORTEX — Listed on Toncoin Network</h1>
+        <div class="price-row">
+          <div class="tag">Token: CORTEX</div>
+        </div>
+
+        <div class="contract-box" id="contract">EQDa3bSKssb6huQ4w-VBrfq3UU-6JjrznySghirOfSfVnAAP</div>
+
+        <div class="actions">
+          <button class="btn btn-primary" onclick="openBuy()">🚀 Buy on Dedust</button>
+          <button class="btn btn-outline" onclick="copyContract()">📋 Copy Contract</button>
+        </div>
+
+        <div class="note">✅ This project is authentic and reliable. ⛳ Tip: Hold until the exit signal is announced.</div>
+
+        <div class="list">
+          <div class="list-item"><div class="bullet"></div><div>💸 More Buy = More Capital</div></div>
+        </div>
+      </div>
+      <div class="right">
+        <div class="img-wrap">
+          <img src="C:\Users\HAMAHANG\Downloads\Telegram Desktop\photo_2025-09-07_17-51-31.jpg" alt="CORTEX" class="center-image" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const buyUrl = 'https://app.tonkeeper.com/dapp/https%3A%2F%2Fdedust.io%2Fswap%2FTON%2FEQDa3bSKssb6huQ4w-VBrfq3UU-6JjrznySghirOfSfVnAAP';
+    function openBuy(){window.open(buyUrl,'_blank')}
+    function copyContract(){
+      const text=document.getElementById('contract').innerText.trim();
+      navigator.clipboard.writeText(text).then(()=>{alert('Contract copied ✅')}).catch(()=>{prompt('Please copy the contract address below:',text)})
+    }
+  </script>
+</body>
+</html>
